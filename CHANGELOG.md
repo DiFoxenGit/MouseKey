@@ -1,5 +1,11 @@
 # Изменения / Changelog
 
+## MouseKey 0.31.5
+
+При управлении через трансляцию клавиша F12 останавливает выполняющийся сценарий на удалённом ПК. После остановки можно сразу продолжить работу мышью и клавиатурой в том же сеансе. В блоке «Клик» удерживайте Shift, Ctrl, Alt или Win при выборе кнопки мыши, чтобы записать сочетание, например Shift + ПКМ.
+
+Press F12 while controlling a stream to stop the running scenario and resume manual input in the same session. In the Click block, hold Shift, Ctrl, Alt or Win when choosing the mouse button to record a combination such as Shift + right-click.
+
 ## [0.30.1] — 2026-11-18
 
 - RU: FDS 0.2.0-beta.6, плавные раскрытия и фирменный установщик. Исправлены скрытые заголовки разделов в узкой панели настроек блока; данные и возможности 0.30.0 сохранены.

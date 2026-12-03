@@ -1,6 +1,8 @@
 # Сторонние компоненты / Third-party notices
 
-Выпуск / Release: MouseKey 0.30.1
+Выпуск / Release: MouseKey 0.31.5
+
+Android-пульт 0.1.3 включает отдельные [уведомления и тексты лицензий](https://github.com/DiFoxenGit/MouseKey/releases/download/v0.31.5/THIRD-PARTY-NOTICES-Android.txt); они также доступны в настройках пульта. / Android remote notices are also included in its Settings.
 
 MouseKey включает открытые компоненты сторонних авторов. Ниже — их названия, версии, лицензии и тексты лицензий с уведомлениями об авторских правах, как того требуют эти лицензии. Сам MouseKey — закрытое ПО (см. [LICENSE](LICENSE)).
 
@@ -2731,7 +2733,7 @@ DEALINGS IN THE SOFTWARE.
 ### MIT License
 
 Used by:
-- form_urlencoded 1.2.2 — https://github.com/servo/rust-url
+- form_urlencoded 1.2.3 — https://github.com/servo/rust-url
 
 ```text
 Copyright (c) 2013-2016 The rust-url developers
@@ -2767,7 +2769,7 @@ DEALINGS IN THE SOFTWARE.
 Used by:
 - idna 1.1.0 — https://github.com/servo/rust-url/
 - percent-encoding 2.3.2 — https://github.com/servo/rust-url/
-- url 2.5.8 — https://github.com/servo/rust-url
+- url 2.5.9 — https://github.com/servo/rust-url
 
 ```text
 Copyright (c) 2013-2025 The rust-url developers
@@ -3731,7 +3733,7 @@ DEALINGS IN THE SOFTWARE.
 ### MIT License
 
 Used by:
-- cookie 0.18.2 — https://github.com/SergioBenitez/cookie-rs
+- cookie 0.18.3 — https://github.com/SergioBenitez/cookie-rs
 
 ```text
 Copyright (c) 2017 Sergio Benitez
@@ -5865,7 +5867,7 @@ Used by:
 - fastrand 2.5.0 — https://github.com/smol-rs/fastrand
 - itoa 1.0.18 — https://github.com/dtolnay/itoa
 - once_cell 1.21.4 — https://github.com/matklad/once_cell
-- pin-project-lite 0.2.17 — https://github.com/taiki-e/pin-project-lite
+- pin-project-lite 0.2.19 — https://github.com/taiki-e/pin-project-lite
 - proc-macro2 1.0.107 — https://github.com/dtolnay/proc-macro2
 - quote 1.0.47 — https://github.com/dtolnay/quote
 - semver 1.0.28 — https://github.com/dtolnay/semver
@@ -17219,4 +17221,4 @@ SOFTWARE.
 
 ## FastDesignSystem (private, same owner)
 
-Active vendored Core, React and Styles 0.2.0-beta.6 are proprietary packages owned by DiFoxenGit. Their LICENSE files are preserved inside the archives in vendor. Source: https://github.com/DiFoxenGit/FastDesignSystem. Legacy fox-brand remains compatibility only.
+Active vendored Core, React and Styles 0.2.0-beta.13 are proprietary packages owned by DiFoxenGit. Their LICENSE files are preserved inside the archives in vendor. Source: https://github.com/DiFoxenGit/FastDesignSystem. Legacy fox-brand remains compatibility only.

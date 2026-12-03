@@ -28,6 +28,10 @@ a light app built with Rust and Tauri 2.
 
 ---
 
+## Update 0.31.5
+
+Press F12 while controlling the stream to stop the remote scenario. In the Click block, hold Shift, Ctrl, Alt or Win when choosing the mouse button to record a combination such as Shift + right-click.
+
 ## Update 0.30.1
 
 FDS 0.2.0-beta.6 components and branded installer, smooth disclosure transitions and restored headings in the compact inspector. Data preservation and 150–200% scaling were verified. The 0.30.0 debugger features are retained.
@@ -152,7 +156,7 @@ sequenceDiagram
 | **Network** | Internet on both PCs: the connection server finds the partner by code |
 | **ESP32 board** | Not needed — only for input through a board |
 
-For Linux (X11), use [release 0.3.2](https://github.com/DiFoxenGit/MouseKey/releases/tag/v0.3.2). Current 0.30.0 scenarios execute on Windows.
+For Linux (X11), use [release 0.3.2](https://github.com/DiFoxenGit/MouseKey/releases/tag/v0.3.2). Current 0.31.5 scenarios execute on Windows.
 
 ## ⬇️ Download
 
@@ -173,7 +177,7 @@ The latest version is on the [**Releases**](https://github.com/DiFoxenGit/MouseK
 In PowerShell:
 
 ```powershell
-Get-FileHash .\MouseKey_0.30.1_x64-setup.exe -Algorithm SHA256
+Get-FileHash .\MouseKey_0.31.5_x64-setup.exe -Algorithm SHA256
 ```
 
 The hash must match the file's line in `SHA256SUMS.txt` of the same release.
