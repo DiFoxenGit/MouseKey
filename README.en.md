@@ -28,9 +28,9 @@ a light app built with Rust and Tauri 2.
 
 ---
 
-## Update 0.31.5
+## Update 0.32.0
 
-Press F12 while controlling the stream to stop the remote scenario. In the Click block, hold Shift, Ctrl, Alt or Win when choosing the mouse button to record a combination such as Shift + right-click.
+Press F8 while controlling the stream to pause the scenario and use the mouse and keyboard manually. Press F8 again to resume at the same point. F12 stops the scenario completely. In the Click block, hold Shift, Ctrl, Alt or Win when choosing the mouse button to record a combination such as Shift + right-click.
 
 ## Update 0.30.1
 
@@ -156,7 +156,7 @@ sequenceDiagram
 | **Network** | Internet on both PCs: the connection server finds the partner by code |
 | **ESP32 board** | Not needed — only for input through a board |
 
-For Linux (X11), use [release 0.3.2](https://github.com/DiFoxenGit/MouseKey/releases/tag/v0.3.2). Current 0.31.5 scenarios execute on Windows.
+For Linux (X11), use [release 0.3.2](https://github.com/DiFoxenGit/MouseKey/releases/tag/v0.3.2). Current 0.32.0 scenarios execute on Windows.
 
 ## ⬇️ Download
 
@@ -177,7 +177,7 @@ The latest version is on the [**Releases**](https://github.com/DiFoxenGit/MouseK
 In PowerShell:
 
 ```powershell
-Get-FileHash .\MouseKey_0.31.5_x64-setup.exe -Algorithm SHA256
+Get-FileHash .\MouseKey_0.32.0_x64-setup.exe -Algorithm SHA256
 ```
 
 The hash must match the file's line in `SHA256SUMS.txt` of the same release.
