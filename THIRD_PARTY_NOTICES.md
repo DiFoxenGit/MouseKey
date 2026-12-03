@@ -1,8 +1,8 @@
 # Сторонние компоненты / Third-party notices
 
-Выпуск / Release: MouseKey 0.31.5
+Выпуск / Release: MouseKey 0.32.0
 
-Android-пульт 0.1.3 включает отдельные [уведомления и тексты лицензий](https://github.com/DiFoxenGit/MouseKey/releases/download/v0.31.5/THIRD-PARTY-NOTICES-Android.txt); они также доступны в настройках пульта. / Android remote notices are also included in its Settings.
+Android-пульт 0.1.3 включает отдельные [уведомления и тексты лицензий](https://github.com/DiFoxenGit/MouseKey/releases/download/v0.32.0/THIRD-PARTY-NOTICES-Android.txt); они также доступны в настройках пульта. / Android remote notices are also included in its Settings.
 
 MouseKey включает открытые компоненты сторонних авторов. Ниже — их названия, версии, лицензии и тексты лицензий с уведомлениями об авторских правах, как того требуют эти лицензии. Сам MouseKey — закрытое ПО (см. [LICENSE](LICENSE)).
 
