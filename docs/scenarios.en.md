@@ -56,6 +56,12 @@ Open Version history above the cards. Choose local/account history, date and sce
 
 History retains up to 30 snapshots and 32 MB per corresponding local/account history. Local snapshots follow saves, deletion, recovery and an editing pause. The server records the previous library before replacement. History starts with updated client/server versions and cannot recover data lost before then. Error history and version history are separate tools.
 
+## Checkpoint recovery
+
+Place a checkpoint after preparing the input data. When a periodic observer detects the configured image, MouseKey pauses the main input and runs the recovery sequence. Once the image disappears, the task continues with the block after the checkpoint. A persistent error or an exhausted retry limit stops the task.
+
+Saving a scenario preserves the checkpoint block. The variables and execution position exist only in memory for the current run.
+
 ## Actions
 
 | Action | Parameters |
@@ -73,6 +79,7 @@ History retains up to 30 snapshots and 32 MB per corresponding local/account his
 | Variable | Set, arithmetic operations or delete |
 | If | Compare values/variables and select a branch |
 | Loop | Count, while, until or continuous mode within execution limits |
+| Checkpoint | Saves variables and the execution position for recovery during the current run. Name the checkpoint before the part you may need to repeat |
 | Scenario | Linked source or independent snapshot, with call-specific repeats |
 
 ### Motion
