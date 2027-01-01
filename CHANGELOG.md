@@ -1,6 +1,10 @@
 # Изменения / Changelog
 
-## MouseKey 0.32.0
+## MouseKey 0.32.0 · 2026-12-03
+
+В [выпуск 0.32.0](https://github.com/DiFoxenGit/MouseKey/releases/tag/v0.32.0) входят установщик Windows x64 и Android-пульт 0.1.3. Пульт запускает именованные задачи на ПК и отображает текущий шаг.
+
+[Release 0.32.0](https://github.com/DiFoxenGit/MouseKey/releases/tag/v0.32.0) includes the Windows x64 installer and Android Remote 0.1.3. Use the remote to start named tasks on the PC and follow the current step.
 
 Нажмите F8 во время удалённого управления, чтобы поставить сценарий на паузу и работать мышью и клавиатурой вручную. Повторное нажатие F8 продолжит сценарий с того же места. F12 полностью останавливает сценарий.
 

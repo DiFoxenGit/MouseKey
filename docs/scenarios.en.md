@@ -1,6 +1,6 @@
 # MouseKey scenarios
 
-Guide for **0.30.0**, reviewed November 18, 2026. [Русский](scenarios.md) · [Reusable scenarios](reusable-scenarios.md) · [Release notes](releases/0.30.0.md).
+Guide for **MouseKey 0.32.0**. [Русский](scenarios.md) · [Reusable scenarios](reusable-scenarios.md) · [Release 0.32.0](https://github.com/DiFoxenGit/MouseKey/releases/tag/v0.32.0).
 
 Scenarios execute on the selected Windows PC through its configured ESP. Capture and OCR run on that PC, independently of compressed streaming video. Remote execution requires updated clients and host permission. Ordinary remote control can use Windows software input without an ESP.
 
@@ -13,7 +13,15 @@ Scenarios execute on the selected Windows PC through its configured ESP. Capture
 5. Save writes locally and uploads the scenario with dependencies to an available account.
 6. Run. Stop scenario or F12 on the target PC cancels execution.
 
-![Current 0.27.0 editor with Russian test fixtures](screenshots/scenario-workspace-028.jpg)
+![MouseKey 0.32.0 editor with a loop and counter](images/0.32.0/editor-en.png)
+
+This [loop example](examples/graph-while.json) uses the 0.32.0 interface in a browser. Use the desktop application to run it.
+
+## Tasks from your phone
+
+In **Starts and commands**, link a named command entry point to a chain of blocks. Enable **Phone remote** on the PC and enter the token in [Android Remote 0.1.3](https://github.com/DiFoxenGit/MouseKey/releases/download/v0.32.0/MouseKey_Remote_0.1.3_android.apk). Keep it private. On the phone, select and start a task, follow its progress or stop it. Switching tasks requires confirmation and starts the new task at its first block.
+
+After edits, update the published tasks on the PC. This stops the current run. Enable the remote again after restarting the PC application. A network outage alone does not stop a task. Revoke access on the PC. Forgetting the PC on the phone only removes its local token.
 
 ## Workspace
 
@@ -28,7 +36,8 @@ Top cards provide search, local/account filters, per-scenario menus and version 
 | Copy / paste | Ctrl+C / Ctrl+V outside text fields |
 | Delete block/link | Select and press Delete |
 | Cancel a pending wire | Activate its output again, click empty canvas or Escape |
-| Stop a scenario | Stop scenario or F12 on the target |
+| Pause for manual control | Click the stream and press F8. After the current gesture, use the mouse and keyboard. Press F8 again to resume with the remaining delay |
+| Stop a scenario | Stop scenario or F12 on the target PC or in the captured stream |
 | Release stream input | Ctrl+Space; separate from stopping a scenario |
 
 Pasting creates new blocks with connections inside the selection, without external links. Scenario settings contains naming, target, remote permission, repeats, coordinates, JSON import/export and EXE packaging. Find usages locates linked scenario callers.
@@ -52,7 +61,7 @@ History retains up to 30 snapshots and 32 MB per corresponding local/account his
 | Action | Parameters |
 |---|---|
 | Move | Position, duration, curved travel and random area |
-| Click | Button, single/double/triple click, hold and inter-click gap |
+| Click | Button, single/double/triple click, hold and interval. Hold Shift, Ctrl, Alt or Win when choosing the button to record a combination |
 | Key | Physical key/chord capture, modifiers, hold duration |
 | Scroll | Signed wheel notches; positive means up/right |
 | Wait / random wait | Fixed duration or a newly sampled range per execution |
@@ -84,7 +93,7 @@ Run from this block starts a new run with empty variables, skips previous action
 
 JSON export includes references and portable snapshots of linked calls, not live links to another PC. Windows EXE packaging is in Scenario settings; the recipient still needs Windows and a configured ESP. Account credentials are not embedded.
 
-Limits include 20 documents, 100 total actions with nested calls, nesting depth 3, 200,000 RGB values per run, 100 presets and a 4 MB account library. History has a separate quota. Capture uses the primary monitor; protected/exclusive-fullscreen content may require windowed mode. Reconnection permits a fresh run; interrupted actions are not replayed.
+The library supports up to 20 documents and 100 saved blocks. The server library is limited to 4 MB, with a separate quota for history. Each run has an execution budget and a limit of 200,000 RGB values.
 
 Fixed in 0.28: compact JSON export validates reimport; legacy formatted files up to 4 MB still have a 1 MB compact-document limit. Range fields remain visible while editing equal bounds, long card names are contained and summaries include travel range, mouse button and click count. New defaults remain 600–1000 ms. See the [compact workspace and scope](scenario-workspace-028.md).
 
@@ -102,7 +111,7 @@ Image search and OCR previews show a thumbnail of the exact frame used for recog
 
 Selecting a history snapshot compares it with the current document, including linked scenarios. Added/removed actions, parameter and connection changes are separated from layout. The same comparison is shown for local/account save conflicts. Timestamps and refreshed live-link caches are ignored; changed reference pixels are summarized without dumping their bytes.
 
-Update both PCs to **0.29.0** for remote preflight/previews and allow scenarios on the target. No server patch or ESP firmware update is required.
+Update both PCs to **0.32.0** for remote preflight/previews and allow scenarios on the target. No server patch or ESP firmware update is required.
 
 ## Debugger and conflict resolution (0.30.0)
 
