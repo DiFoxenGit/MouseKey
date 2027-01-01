@@ -4,10 +4,11 @@
 
 <br>
 
-**Another computer's screen, mouse and keyboard — with a short code and a password.**
+**Control a second PC and automate repetitive tasks.**
 
-MouseKey connects two PCs directly: one shares its screen, the other controls it. Persistent access and accounts to sync your computers;
-a light app built with Rust and Tauri 2.
+On Windows, share a screen, transfer files and build a scenario from blocks. The Android remote starts tasks prepared on the PC and shows their progress.
+
+[Windows x64 · 0.32.0](https://github.com/DiFoxenGit/MouseKey/releases/download/v0.32.0/MouseKey_0.32.0_x64-setup.exe) · [Android remote · 0.1.3](https://github.com/DiFoxenGit/MouseKey/releases/download/v0.32.0/MouseKey_Remote_0.1.3_android.apk) · [Verify downloads](#download)
 
 <br>
 
@@ -17,46 +18,38 @@ a light app built with Rust and Tauri 2.
 ![Languages](https://img.shields.io/badge/languages-English%20%7C%20русский-7F6554)
 ![License](https://img.shields.io/badge/license-proprietary-241611)
 
-[**⬇️ Download**](#️-download) ·
-[**🖼 Screenshots**](#-screenshots) ·
-[**🚀 Install**](#-install) ·
+[**⬇️ Download**](#download) ·
+[**🖼 Screenshots**](#screenshots) ·
+[**🚀 Install**](#install) ·
 [**🧩 Scenarios**](docs/scenarios.en.md) ·
-[**🛡 Privacy and security**](#-privacy-and-security) ·
+[**🛡 Privacy and security**](#privacy-and-security) ·
 [**Русский**](README.md)
 
 </div>
 
 ---
 
-## Update 0.32.0
+## Contents
 
-Press F8 while controlling the stream to pause the scenario and use the mouse and keyboard manually. Press F8 again to resume at the same point. F12 stops the scenario completely. In the Click block, hold Shift, Ctrl, Alt or Win when choosing the mouse button to record a combination such as Shift + right-click.
-
-## Update 0.30.1
-
-FDS 0.2.0-beta.6 components and branded installer, smooth disclosure transitions and restored headings in the compact inspector. Data preservation and 150–200% scaling were verified. The 0.30.0 debugger features are retained.
-
-## 📑 Contents
-
-- [What it is](#-what-it-is)
-- [Screenshots](#-screenshots)
-- [How it works](#️-how-it-works)
-- [System requirements](#-system-requirements)
-- [Download](#️-download)
-- [Install](#-install)
-- [Privacy and security](#-privacy-and-security)
-- [FAQ](#-faq)
-- [License](#-license)
+- [What it is](#what-it-is)
+- [Screenshots](#screenshots)
+- [How it works](#how-it-works)
+- [System requirements](#system-requirements)
+- [Download](#download)
+- [Install](#install)
+- [Privacy and security](#privacy-and-security)
+- [FAQ](#faq)
+- [License](#license)
 - [Scenario guide](docs/scenarios.en.md)
 - [UI audit and proposals](docs/scenario-interface-audit-2026-11-17.md)
 
 ---
 
-## 🎯 What it is
+## What it is
 
-MouseKey is remote access to your own computers and a way to help family and friends — like AnyDesk or RustDesk, but
-small and our own. One person presses **Share screen** and reads out a code and a password; the other enters them and
-sees the first person's screen.
+Choose **Share screen** on the first PC. On the second PC, select **Connect to PC** and enter the code and password. Share these details only with someone you trust to control your PC.
+
+For local automation, open the editor from the home screen. In 0.32.0, click the stream and press **F8** to pause a scenario after the current gesture. Press **F8** again to resume. **F12** stops the run, while **Ctrl+Space** releases remote input.
 
 | | |
 |---|---|
@@ -78,9 +71,9 @@ sees the first person's screen.
 | 🎨 **Fox Brand** | Toffee, Cocoa and Forest palettes, light and dark themes; English and Russian |
 | 🔄 **Auto-update** | Updates are signed with the project key and checked before they install |
 
-## 🖼 Screenshots
+## Screenshots
 
-The new look is the shared DiFoxen brand, **Fox Brand**: the app mark is the fox with a mouse, Toffee palette.
+MouseKey 0.32.0 in light and dark themes. These browser captures use the release interface and test data. Windows system controls appear only in the desktop app.
 
 <table>
 <tr>
@@ -109,65 +102,61 @@ The new look is the shared DiFoxen brand, **Fox Brand**: the app mark is the fox
 </tr>
 </table>
 
-### Scenario designer 0.30.0
+### Scenario designer
 
-Step through scenarios with breakpoints and variables. Resolve conflicts by choosing blocks and connections or keep both independent versions. Five preflight, recovery and preview regressions are fixed. Update both PCs to 0.30.0 for remote preflight and previews.
+In the [counter example](docs/examples/graph-while.json), the first block sets a variable to zero. The loop adds one while the value is less than three. The [scenario guide](docs/scenarios.en.md) explains branching, debugging and saving.
 
-[0.30.0 release](docs/releases/0.30.0.md) · [Full guide](docs/scenarios.en.md) · [Audit and known limitations](docs/scenario-interface-audit-2026-11-17.md)
+![MouseKey 0.32.0 with the initial value, loop condition and increment](docs/images/0.32.0/editor-en.png)
 
-![MouseKey 0.30 — test data](docs/images/0.30.0/debugger.jpg)
+### Android remote
 
-[Workspace changes and future roadmap](docs/scenario-workspace-030.md)
+On the PC, open **Starts and commands**, name a command entry point and connect it to the first block of the task. Enable **Phone remote** and enter the token on your phone. Keep the token private.
 
-Save writes locally and uploads to an available account. Autosave remains local. Explicit motion settings in older scenarios are preserved.
+Remote 0.1.3 lets you start a task, check its current step and stop it. The desktop and editor stay on the PC. A dropped connection does not stop the task. Revoke access on the PC.
 
-![Scenario history](docs/screenshots/scenario-history.png)
+<img src="docs/images/0.32.0/remote-en.png" width="300" alt="Android remote showing the task, current step, iteration and stop button">
 
-## ⚙️ How it works
+*Browser capture of the 0.1.3 WebView interface with sample tasks.*
+
+## How it works
 
 ```mermaid
 sequenceDiagram
     participant H as 🖥 Your PC (shares the screen)
     participant S as 📡 Connection server
     participant C as 💻 Partner's PC (controls)
-    H->>S: Share screen → code and password
-    Note over H: you read out the code and password
-    C->>S: code + password
-    S-->>C: connection offer
-    C->>S: answer
-    S-->>H: answer
-    H-)C: screen and sound — direct, encrypted (WebRTC)
-    C-)H: mouse, keyboard, clipboard, files
+    H->>S: Enables screen sharing
+    C->>S: Requests access by code
+    S->>H: Forwards the invitation after checking access
+    H-->>C: Encrypted WebRTC stream
+    C-->>H: Input, clipboard and files
 ```
 
-- **The server only introduces the computers.** It passes the offer and the answer for a code and never sees the
-  screen, the input or the files.
-- **Then it is direct.** The computers connect to each other; if the network does not allow a direct connection, the
-  stream goes through a relay and stays encrypted.
-- **Input is part of the app.** A Rust component types the mouse and keyboard input on the controlled PC; when the
-  session ends or something fails, every held key is released.
+The connection server helps set up the session. If a direct connection is unavailable, the encrypted stream goes through a relay. MouseKey releases held keys when the session ends.
 
-## 💻 System requirements
+## System requirements
 
 | | |
 |---|---|
 | **System** | Windows 10 or 11, 64-bit |
 | **Component** | Microsoft Edge WebView2 — already in Windows 11; on Windows 10 the installer sets it up |
 | **Network** | Internet on both PCs: the connection server finds the partner by code |
-| **ESP32 board** | Not needed — only for input through a board |
+| **ESP32 board** | Ordinary remote control supports software input. Configure ESP on the target PC to run scenarios |
 
 For Linux (X11), use [release 0.3.2](https://github.com/DiFoxenGit/MouseKey/releases/tag/v0.3.2). Current 0.32.0 scenarios execute on Windows.
 
-## ⬇️ Download
+## Download
 
-The latest version is on the [**Releases**](https://github.com/DiFoxenGit/MouseKey/releases/latest) page.
+[Release 0.32.0](https://github.com/DiFoxenGit/MouseKey/releases/tag/v0.32.0) · [All releases](https://github.com/DiFoxenGit/MouseKey/releases)
 
-| File | What for |
+| File | Purpose |
 |---|---|
-| `MouseKey_<version>_x64-setup.exe` | **The installer for most people** — installs for the current user and updates itself |
-| `fds-build.json`, `release-manifest.json` | Build and artifact verification metadata; the current release uses the FDS EXE, without MSI |
-| `*.sig`, `latest.json` | Signatures and the update feed — the app reads them itself |
-| `SHA256SUMS.txt` | Checksums of every file in the release |
+| [`MouseKey_0.32.0_x64-setup.exe`](https://github.com/DiFoxenGit/MouseKey/releases/download/v0.32.0/MouseKey_0.32.0_x64-setup.exe) | Windows 10 and 11 x64 installer |
+| [`MouseKey_Remote_0.1.3_android.apk`](https://github.com/DiFoxenGit/MouseKey/releases/download/v0.32.0/MouseKey_Remote_0.1.3_android.apk) | Optional Android remote for tasks on the PC |
+| [`SHA256SUMS.txt`](https://github.com/DiFoxenGit/MouseKey/releases/download/v0.32.0/SHA256SUMS.txt) | Release checksums |
+| `*.sig`, `latest.json` | Installer signature and update feed for the app |
+| `fds-build.json`, `release-manifest.json` | Build and verification metadata |
+| `THIRD_PARTY_NOTICES.md`, `THIRD-PARTY-NOTICES-Installer.txt`, `THIRD-PARTY-NOTICES-Android.txt` | Component notices |
 
 <details>
 <summary><b>How to check a downloaded file</b></summary>
@@ -184,23 +173,19 @@ The hash must match the file's line in `SHA256SUMS.txt` of the same release.
 
 </details>
 
-## 🚀 Install
+## Install
 
-1. Download `MouseKey_<version>_x64-setup.exe` from the [releases](https://github.com/DiFoxenGit/MouseKey/releases/latest) page.
+1. Download the [Windows installer](#download) and verify its checksum.
 2. Run the installer and follow the steps.
 3. On the PC that will be controlled, press **Share screen**, pick a screen and read out the code and password.
 4. On the other PC, press **Connect to a PC**, enter the code and password, then **Connect**.
 
 > [!NOTE]
-> The installer is not yet signed with a certificate authority certificate, so Windows SmartScreen shows a warning:
-> More info → Run anyway. Updates are signed with the project key: the app checks the signature and will not install
-> a file it did not sign.
+> The application update signature and Windows publisher checks are separate. If SmartScreen shows a warning, verify the download source and checksum. Cancel the installation if the checksum differs.
 
-> [!IMPORTANT]
-> **If you have MouseKey 0.3.0**, update to 0.3.1 once by hand: download the installer and run it over the installed
-> copy. 0.3.0 had a private update address; from 0.3.1 updates come from here and install on their own.
+Version 0.3.0 used an obsolete update address. To upgrade from that version, download the installer manually.
 
-## 🛡 Privacy and security
+## Privacy and security
 
 Account scenario saves upload workflows, linked sources, reference images and presets, with version history. These are separate account data, not part of the encrypted stream.
 
@@ -218,7 +203,7 @@ Account scenario saves upload workflows, linked sources, reference images and pr
 
 Found a vulnerability? Report it privately — see [SECURITY.md](SECURITY.md).
 
-## ❓ FAQ
+## FAQ
 
 <details>
 <summary><b>Is the source code here?</b></summary>
@@ -247,16 +232,16 @@ Yes. Enable startup and automatic desktop sharing on the Windows host. Automatic
 
 </details>
 
-## 📝 Changes
+## Changes
 
 [Historical release highlights](docs/release-highlights-archive.en.md) are archived separately: native video and hover-based input described there are not the current mode.
 
 What is new in each version — [CHANGELOG.md](CHANGELOG.md) and the [release](https://github.com/DiFoxenGit/MouseKey/releases) notes.
 
-## 📄 License
+## License
 
 MouseKey is proprietary freeware, all rights reserved: you may download and use it, but not redistribute it modified
 or take it apart — see [LICENSE](LICENSE). Open-source components inside the app and their licenses —
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-<div align="center"><br><sub>© 2026 DiFoxen · MouseKey — your own remote access · <a href="README.md">Русский</a></sub></div>
+<div align="center"><br><sub>© 2026–2027 DiFoxen · MouseKey — your own remote access · <a href="README.md">Русский</a></sub></div>
